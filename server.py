@@ -105,6 +105,13 @@ class Terminal:
         self.finished.set()
         if self.process is None:
             return
+        if self.process.poll() is None:
+            self.process.terminate()
+            try:
+                self.process.wait(timeout=5)
+            except subprocess.TimeoutExpired:
+                self.process.kill()
+                self.process.wait()
         try:
             subprocess.run(
                 ["docker", "rm", "-f", self.name],
@@ -113,13 +120,6 @@ class Terminal:
             )
         except (OSError, subprocess.TimeoutExpired):
             pass
-        if self.process.poll() is None:
-            self.process.terminate()
-            try:
-                self.process.wait(timeout=5)
-            except subprocess.TimeoutExpired:
-                self.process.kill()
-                self.process.wait()
         if self.master is not None:
             os.close(self.master)
             self.master = None
