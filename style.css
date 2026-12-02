@@ -1,0 +1,8 @@
+:root { color-scheme: dark; font-family: system-ui, sans-serif; background: #10151d; color: #e6edf3; }
+body { margin: 0; }
+main { max-width: 1200px; margin: auto; padding: 24px; }
+header { display: flex; justify-content: space-between; gap: 20px; align-items: center; }
+h1 { margin: 0; font-size: 1.4rem; }
+header p, .hint { color: #9daebd; font-size: .9rem; }
+#status { color: #81d8b0; }
+#terminal { height: min(70vh, 700px); min-height: 300px; padding: 12px; background: #0b1017; border: 1px solid #344454; border-radius: 8px; }
